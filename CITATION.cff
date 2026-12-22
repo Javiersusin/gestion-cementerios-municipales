@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si utilizas este software, cítalo como se indica a continuación."
+title: "Gestión de cementerios municipales"
+type: software
+authors:
+  - family-names: "Susín Villacampa"
+    given-names: "Javier"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/Javiersusin/gestion-cementerios-municipales"
+keywords:
+  - ayuntamientos
+  - digitalización
+  - software libre
+abstract: "Aplicación web para que un ayuntamiento gestione el cementerio de manera privada. Desarrollada como caso de estudio en el Trabajo Fin de Grado sobre digitalización de procesos municipales (Universidad de Zaragoza, EINA)."
