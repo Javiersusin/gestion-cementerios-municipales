@@ -3,7 +3,7 @@ Fecha: 2026-10-29 20:16:10
 Comando: corepack pnpm@10.34.3 exec vitest run tests/acceptance --reporter=verbose
 
 
- RUN  v5.0.5 C:/Users/usuario/Desktop/uni/Gestion-Cement_Anso
+ RUN  v5.0.5 C:/Users/usuario/Desktop/uni/gestion-cementerios-municipales
 
  Ô£ô tests/acceptance/dashboard.test.tsx > Aceptaci├│n ┬À flujos principales del panel > A-01 ┬À muestra estad├¡sticas, zonas y ocupantes 183ms
  Ô£ô tests/acceptance/dashboard.test.tsx > Aceptaci├│n ┬À flujos principales del panel > A-02 ┬À la b├║squeda filtra y muestra el estado vac├¡o 300ms

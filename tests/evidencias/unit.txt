@@ -3,7 +3,7 @@ Fecha: 2026-10-29 20:16:09
 Comando: corepack pnpm@10.34.3 exec vitest run tests/unit --reporter=verbose
 
 
- RUN  v5.0.5 C:/Users/usuario/Desktop/uni/Gestion-Cement_Anso
+ RUN  v5.0.5 C:/Users/usuario/Desktop/uni/gestion-cementerios-municipales
 
  Ô£ô tests/unit/zone-colors.test.ts > zoneColors > genera variables CSS estables para texto, fondo y borde 2ms
  Ô£ô tests/unit/zone-colors.test.ts > zoneColors > mantiene las seis claves de color declaradas en el dominio 1ms

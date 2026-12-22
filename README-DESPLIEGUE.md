@@ -43,12 +43,13 @@ Después de reiniciar:
 Ve al proyecto en GitHub:
 
 ```
-https://github.com/Javiersusin/Gestion-Cement_Anso
+https://github.com/Javiersusin/gestion-cementerios-municipales
 ```
 
-1. Pulsa el botón verde **<> Code**.
-2. Elige **Download ZIP**.
-3. Se descargará un fichero `Gestion-Cement_Anso-main.zip`.
+1. En el selector de ramas, elige **openresource**.
+2. Pulsa el botón verde **<> Code**.
+3. Elige **Download ZIP**.
+4. Se descargará un fichero `gestion-cementerios-municipales-openresource.zip`.
 
 ### 2.2 Descomprímelo
 
@@ -58,7 +59,7 @@ https://github.com/Javiersusin/Gestion-Cement_Anso
    la raíz del disco `C:\`:
 
 ```
-C:\Gestion-Cement_Anso
+C:\gestion-cementerios-municipales
 ```
 
 ---
@@ -68,7 +69,7 @@ C:\Gestion-Cement_Anso
 ### 3.1 Abre la ventana de comandos
 
 1. Abre el **Explorador de archivos** y abre la carpeta del proyecto
-   (`C:\Gestion-Cement_Anso`).
+   (`C:\gestion-cementerios-municipales`).
 2. Haz clic derecho con el ratón.
 3. Pulsa: Abrir en Terminal
 4. Pulsa **Enter**.
@@ -94,7 +95,7 @@ Copia y pega este comando y pulsa **Enter**:
       admin@ayuntamiento.es
       RpxkrfEHCy8xVWCM
 
-  Guardado en: C:\Gestion-Cement_Anso\.env
+  Guardado en: C:\gestion-cementerios-municipales\.env
   ============================================================
 ```
 
