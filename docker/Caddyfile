@@ -1,0 +1,36 @@
+# Puerta de enlace única: el navegador solo ve ESTE origen.
+#
+# La app (supabase-js) construye las URLs como `${VITE_SUPABASE_URL}/rest/v1/...`
+# y `${VITE_SUPABASE_URL}/auth/v1/...`, igual que contra la nube. Aquí se
+# reescribe el prefijo para que PostgREST y GoTrue reciban sus rutas reales
+# (/zonas, /token), que es exactamente lo que hace Envoy/Kong en el stack
+# oficial de Supabase.
+#
+# `handle_path` (y no `reverse_proxy` a secas) es lo que QUITA el prefijo.
+# Los bloques handle_path/handle tienen que ir DENTRO de un bloque de sitio:
+# a nivel raíz Caddy los interpreta como direcciones y falla al arrancar.
+
+:80 {
+
+	# Producción con dominio real: sustituir `:80` por el dominio y Caddy
+	# emitirá el certificado de Let's Encrypt solo, sin tocar nada más.
+	#
+	#   ayuntamiento.example.com {
+	#       handle_path /auth/v1/* { reverse_proxy auth:9999 }
+	#       handle_path /rest/v1/* { reverse_proxy rest:3000 }
+	#       handle               { reverse_proxy app:80 }
+	#   }
+
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000
+	}
+
+	# Todo lo demás es la app (SPA con fallback a index.html).
+	handle {
+		reverse_proxy app:80
+	}
+}

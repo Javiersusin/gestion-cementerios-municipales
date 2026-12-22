@@ -1,0 +1,17 @@
+﻿Pruebas de aceptación
+Fecha: 2026-10-29 20:16:10
+Comando: corepack pnpm@10.34.3 exec vitest run tests/acceptance --reporter=verbose
+
+
+ RUN  v5.0.5 C:/Users/usuario/Desktop/uni/Gestion-Cement_Anso
+
+ Ô£ô tests/acceptance/dashboard.test.tsx > Aceptaci├│n ┬À flujos principales del panel > A-01 ┬À muestra estad├¡sticas, zonas y ocupantes 183ms
+ Ô£ô tests/acceptance/dashboard.test.tsx > Aceptaci├│n ┬À flujos principales del panel > A-02 ┬À la b├║squeda filtra y muestra el estado vac├¡o 300ms
+ Ô£ô tests/acceptance/dashboard.test.tsx > Aceptaci├│n ┬À flujos principales del panel > A-03 ┬À ocupa una posici├│n libre y la tarjeta se actualiza 413ms
+ Ô£ô tests/acceptance/dashboard.test.tsx > Aceptaci├│n ┬À flujos principales del panel > A-04 ┬À crea una zona desde la pesta├▒a de gesti├│n 388ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  20:16:11
+   Duration  3.22s (environment 44%, tests 43%, setup 8%, import 4%, transform 1%)
+

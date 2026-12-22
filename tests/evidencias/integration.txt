@@ -1,0 +1,23 @@
+﻿Pruebas de integración
+Fecha: 2026-10-29 20:16:14
+Entorno: Supabase local (Docker) http://127.0.0.1:54321
+Comando: corepack pnpm@10.34.3 exec vitest run tests/integration --reporter=verbose
+
+
+ RUN  v5.0.5 C:/Users/usuario/Desktop/uni/Gestion-Cement_Anso
+
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-01 ┬À un cliente an├│nimo no puede leer zonas 10ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-02 ┬À un usuario autenticado crea una zona 41ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-03 ┬À crea una unidad con sus 4 posiciones 9ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-04 ┬À lee la unidad y la etiqueta arranca vac├¡a por defecto 6ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-05 ┬À guarda y recupera los datos de una posici├│n 12ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-06 ┬À rechaza una posici├│n duplicada (UNIQUE) 5ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-07 ┬À rechaza un nicho sin zona 5ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-08 ┬À rechaza un n├║mero de unidad no positivo 5ms
+ Ô£ô tests/integration/supabase.test.ts > API y permisos (Supabase local) > I-09 ┬À borrar la zona elimina sus posiciones en cascada 10ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:16:15
+   Duration  1.06s (tests 46%, setup 39%, import 11%, transform 2%, worker 1%)
+

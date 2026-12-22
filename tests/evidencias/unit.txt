@@ -1,0 +1,30 @@
+﻿Pruebas unitarias
+Fecha: 2026-10-29 20:16:09
+Comando: corepack pnpm@10.34.3 exec vitest run tests/unit --reporter=verbose
+
+
+ RUN  v5.0.5 C:/Users/usuario/Desktop/uni/Gestion-Cement_Anso
+
+ Ô£ô tests/unit/zone-colors.test.ts > zoneColors > genera variables CSS estables para texto, fondo y borde 2ms
+ Ô£ô tests/unit/zone-colors.test.ts > zoneColors > mantiene las seis claves de color declaradas en el dominio 1ms
+ Ô£ô tests/unit/services.test.ts > fetchZones > mapea las filas de PostgREST al modelo Zone 4ms
+ Ô£ô tests/unit/services.test.ts > fetchZones > propaga el error de PostgREST 1ms
+ Ô£ô tests/unit/services.test.ts > fetchUnits > agrupa las filas por zona/tipo/n├║mero y ordena las posiciones 1ms
+ Ô£ô tests/unit/services.test.ts > fetchUnits > usa el grupo 'general' para los columbarios sin zona 1ms
+ Ô£ô tests/unit/services.test.ts > createUnit > inserta exactamente las 4 posiciones base y devuelve la unidad agrupada 1ms
+ Ô£ô tests/unit/services.test.ts > saveSlot > env├¡a los tres campos editables y filtra por id 1ms
+ Ô£ô tests/unit/services.test.ts > setUnitLabel > actualiza todas las filas de un columbario sin zona usando IS NULL 0ms
+ Ô£ô tests/unit/services.test.ts > createZone / updateZone > crea una zona con color y la mapea 0ms
+ Ô£ô tests/unit/services.test.ts > createZone / updateZone > actualiza una zona por id 0ms
+ Ô£ô tests/unit/services.test.ts > clearSlot > vac├¡a nombre, fecha y notas de la posici├│n 0ms
+ Ô£ô tests/unit/services.test.ts > createColumbariosAt > inserta 4 filas por n├║mero en un ├║nico INSERT 1ms
+ Ô£ô tests/unit/services.test.ts > createColumbariosAt > no llama a la API si no hay n├║meros 0ms
+ Ô£ô tests/unit/services.test.ts > addFifthSlot > inserta la posici├│n centro y la devuelve mapeada 0ms
+ Ô£ô tests/unit/services.test.ts > deleteUnit / deleteSlot > borra las filas de una unidad con IN 0ms
+ Ô£ô tests/unit/services.test.ts > deleteUnit / deleteSlot > borra una posici├│n individual por id 0ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  20:16:10
+   Duration  593ms (setup 88%, transform 6%, import 3%, tests 2%, worker 1%)
+

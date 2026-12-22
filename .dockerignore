@@ -1,0 +1,30 @@
+# Contexto de build: lo mínimo para poder ejecutar `pnpm install` y `vite build`.
+
+# Nunca subir estos al contenedor
+.env
+.env.*
+!.env.example
+
+# Dependencias y artefactos: se reinstalan/recompilan dentro de la imagen
+node_modules
+dist
+build
+.vite
+
+# Control de versiones
+.git
+.gitignore
+
+# El asistente de despliegue lleva un .exe de 86 MB: no debe entrar
+instalador
+
+# Artefactos de pruebas (HTML de cobertura, bastante pesado)
+tests/coverage
+
+# Copias de seguridad exportadas: datos personales, nada que construir
+respaldos
+
+# Varios
+*.log
+*.tsbuildinfo
+.DS_Store

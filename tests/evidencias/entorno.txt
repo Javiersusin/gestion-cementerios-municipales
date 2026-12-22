@@ -1,0 +1,9 @@
+Entorno de ejecución de pruebas
+Fecha: 2026-10-29 20:15:57
+Commit: bf3ef9c
+Node: v24.13.0
+pnpm: 10.34.3
+Vitest: 5.0.5
+Supabase CLI: 2.75.0
+Docker: Docker version 28.5.2, build ecc6942
+URL Supabase local: http://127.0.0.1:54321

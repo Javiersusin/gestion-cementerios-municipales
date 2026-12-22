@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+.cache/
+.env*
+!.env.example
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+.claude-replay.*
+.tmp-*
+tests/coverage/
+
+# Copias de seguridad exportadas con `docker compose cp`. Contienen datos
+# personales: jamás deben subirse al repositorio.
+respaldos/
+
+# Herramientas de IA / agentes: no forman parte del proyecto y no deben subirse.
+AGENTS.md
+.agents/
+skills-lock.json
+.mcp.json
+SECURITY.md

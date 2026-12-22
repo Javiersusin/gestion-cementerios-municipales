@@ -1,0 +1,220 @@
+# Stack auto-hospedado de la app de gestión de columbarios.
+#
+# Cuatro servicios en vez de los ~13 de Supabase completo: la app solo usa
+# Postgres + Auth (GoTrue) + PostgREST. No usa Storage, Realtime, Edge
+# Functions ni Studio (confirmado grepando src/), así que no se montan.
+#
+# El usuario no toca este fichero: todo lo configurable vive en .env, que
+# arrancar.ps1 genera en el primer arranque.
+#
+#   arrancar.ps1            -> genera .env con secretos aleatorios y levanta
+#   docker compose down     -> para
+#   docker compose run --rm init  -> re-aplica migraciones nuevas
+
+name: gestion-columbarios
+
+services:
+
+  # ── Base de datos ────────────────────────────────────────────────────────
+  # La imagen trae ya los roles anon/authenticated/service_role, el esquema
+  # `auth` para GoTrue y pgcrypto. Sin roles.sql montado, authenticator y
+  # supabase_auth_admin quedan SIN contraseña y nada conecta por red.
+  db:
+    image: supabase/postgres:17.12.0.002
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD. Ejecuta arrancar.ps1}
+      POSTGRES_DB: postgres
+    volumes:
+      - ./docker/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # ── Autenticación ────────────────────────────────────────────────────────
+  auth:
+    image: supabase/gotrue:v2.198.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+
+      # URL pública de auth, tal y como la construye la app: .../auth/v1
+      API_EXTERNAL_URL: ${SUPABASE_PUBLIC_URL:?Falta SUPABASE_PUBLIC_URL}/auth/v1
+
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD:?}@db:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-postgres}
+
+      GOTRUE_SITE_URL: ${SITE_URL:?Falta SITE_URL}
+      GOTRUE_URI_ALLOW_LIST: ${ADDITIONAL_REDIRECT_URLS:-}
+
+      # Registro público de usuarios. Por defecto DESACTIVADO: en una app
+      # interna cualquiera que llegue al puerto crearía una cuenta con
+      # permisos de lectura/escritura. La app no tiene pantalla de alta: los
+      # usuarios se crean con el admin API (lo hace init/iniciar.sh) o desde
+      # el panel de GoTrue. Pon DISABLE_SIGNUP=false en .env solo si
+      # necesitas abrirlo temporalmente (p. ej. para las pruebas de
+      # integración). Ver README-DESPLIEGUE.md.
+      GOTRUE_DISABLE_SIGNUP: ${DISABLE_SIGNUP:-true}
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      # Sin servidor SMTP en local: no se envían correos de confirmación.
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: ${JWT_EXPIRY:-3600}
+      GOTRUE_JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET. Ejecuta arrancar.ps1}
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9999/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ── API REST ─────────────────────────────────────────────────────────────
+  rest:
+    image: postgrest/postgrest:v16.6
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD:?}@db:${POSTGRES_PORT:-5432}/${POSTGRES_DB:-postgres}
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_MAX_ROWS: "1000"
+      PGRST_DB_EXTRA_SEARCH_PATH: public
+      # Solo se concede nada a través de RLS con el rol `authenticated`.
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET:?}
+      PGRST_DB_USE_LEGACY_GUCS: "false"
+      PGRST_APP_SETTINGS_JWT_EXP: ${JWT_EXPIRY:-3600}
+      # Sin esto, `postgrest --ready` (el healthcheck) falla con
+      # "Admin server is not running" y el servicio queda unhealthy.
+      PGRST_ADMIN_SERVER_PORT: "3001"
+      # El valor por defecto (!4) hace que `--ready` se niegue a ejecutarse.
+      # 0.0.0.0 además es obligatorio para que Caddy pueda alcanzarlo por la
+      # red del compose (el nombre del servicio resuelve a la IP del contenedor).
+      PGRST_SERVER_HOST: "0.0.0.0"
+    healthcheck:
+      test: ["CMD", "postgrest", "--ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # ── Inicialización (un solo uso) ─────────────────────────────────────────
+  # Corre ANTES que la app: compose espera a que termine en verde.
+  # Idempotente: re-ejecutarlo no duplica migraciones ni usuarios.
+  init:
+    build:
+      context: .
+      dockerfile: docker/init/Dockerfile
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: supabase_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY:?Falta SERVICE_ROLE_KEY. Ejecuta arrancar.ps1}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      AUTH_URL: http://auth:9999
+      MIGRACIONES_DIR: /migraciones
+    volumes:
+      - ./supabase/migrations:/migraciones:ro
+
+  # ── La app ───────────────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      # Lo que el navegador usará para llegar a la API. Tiene que ser una URL
+      # que el NAVEGADOR resuelva (localhost, no el nombre del contenedor).
+      SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL:?}
+      ANON_KEY: ${ANON_KEY:?Falta ANON_KEY. Ejecuta arrancar.ps1}
+      MUNICIPIO: ${MUNICIPIO:-}
+    # 127.0.0.1 y no `localhost`: nginx solo escucha en IPv4, así que
+    # `localhost` (que resuelve a ::1 primero) da "connection refused" y el
+    # contenedor sale unhealthy aunque la app funcione perfectamente.
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Puerta de enlace ─────────────────────────────────────────────────────
+  # El único puerto expuesto. El navegador solo habla con Caddy.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_started
+      rest:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+    ports:
+      - "${PUERTO_HTTP:-8080}:80"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:80/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Copias de seguridad ───────────────────────────────────────────────────
+  # Vuelca la BD a un volumen según BACKUP_CRON (por defecto 03:00 de cada
+  # día) y poda los respaldos con más de RETENTION_DAYS días. También hace
+  # uno inmediato al arrancar, para que nunca haya un despliegue sin ni un
+  # solo respaldo.
+  #
+  # Espera a `init` (y no solo a `db`) porque el respaldo inmediato se hacía
+  # ANTES de aplicar las migraciones: salía un volcado con las tablas de
+  # GoTrue pero sin `zonas` ni `unidades`, es decir, inútil para restaurar.
+  backup:
+    build:
+      context: .
+      dockerfile: docker/backup/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: supabase_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      BACKUP_CRON: "${BACKUP_CRON:-0 3 * * *}"
+      RETENTION_DAYS: ${RETENTION_DAYS:-30}
+    volumes:
+      - backups:/backups
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:
+  backups:

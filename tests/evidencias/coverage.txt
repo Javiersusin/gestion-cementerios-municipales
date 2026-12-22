@@ -1,0 +1,44 @@
+﻿Cobertura
+Fecha: 2026-10-29 20:17:40
+Comando: corepack pnpm@10.34.3 exec vitest run --coverage
+
+
+ RUN  v5.0.5 C:/Users/usuario/Desktop/uni/Gestion-Cement_Anso
+      Coverage enabled with v8
+
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  20:17:41
+   Duration  2.84s (tests 37%, setup 28%, environment 25%, import 6%, worker 2%, transform 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   44.06 |    41.29 |   42.85 |   45.85 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  App.tsx          |       0 |        0 |       0 |       0 | 7-106             
+ src/components    |   43.69 |    42.85 |   41.84 |    45.1 |                   
+  Dashboard.tsx    |   41.17 |       36 |   44.82 |      42 | ...02-907,929-958 
+  LoginPage.tsx    |       0 |        0 |       0 |       0 | 9-108             
+  ...tionModal.tsx |      60 |     57.5 |      50 |   68.96 | 38-40,111-132     
+  Toast.tsx        |      75 |       50 |   71.42 |      80 | 29-30             
+  UnitCard.tsx     |   51.11 |    53.48 |   31.57 |   52.63 | 44-47,100-251,315 
+  ZoneManager.tsx  |   52.38 |    46.15 |      35 |   53.65 | 41-50,110,156-278 
+ src/hooks         |       0 |        0 |       0 |       0 |                   
+  useAuth.tsx      |       0 |        0 |       0 |       0 | 11-57             
+ src/lib           |       0 |        0 |     100 |       0 |                   
+  supabase.ts      |       0 |        0 |     100 |       0 | 3-15              
+ src/services      |   86.07 |    61.36 |     100 |     100 |                   
+  cementerio.ts    |   86.07 |    61.36 |     100 |     100 | ...26-182,211-271 
+ src/utils         |    5.88 |    11.11 |   11.11 |    6.45 |                   
+  export.ts        |       0 |        0 |       0 |       0 | 17-98             
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 44.06% ( 271/615 )
+Branches     : 41.29% ( 185/448 )
+Functions    : 42.85% ( 99/231 )
+Lines        : 45.85% ( 238/519 )
+================================================================================

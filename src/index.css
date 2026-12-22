@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=DM+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-occupied: var(--occupied);
+  --color-free: var(--free);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+:root {
+  --background: #f4f3f0;
+  --foreground: #162032;
+  --card: #ffffff;
+  --card-foreground: #162032;
+  --primary: #1d4d8a;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edf4;
+  --secondary-foreground: #1d4d8a;
+  --muted: #eceae6;
+  --muted-foreground: #6b7280;
+  --accent: #2d6a4f;
+  --accent-foreground: #ffffff;
+  --border: #d6d4cf;
+  --ring: #1d4d8a;
+  --occupied: #c9d9f0;
+  --free: #d4edda;
+  --radius: 8px;
+
+  /* Zone colors — light mode */
+  --zone-blue: #1d4d8a;
+  --zone-blue-bg: rgba(29, 77, 138, 0.08);
+  --zone-blue-border: rgba(29, 77, 138, 0.22);
+  --zone-emerald: #1a6640;
+  --zone-emerald-bg: rgba(26, 102, 64, 0.08);
+  --zone-emerald-border: rgba(26, 102, 64, 0.22);
+  --zone-amber: #92490a;
+  --zone-amber-bg: rgba(146, 73, 10, 0.08);
+  --zone-amber-border: rgba(146, 73, 10, 0.22);
+  --zone-violet: #5b21b6;
+  --zone-violet-bg: rgba(91, 33, 182, 0.08);
+  --zone-violet-border: rgba(91, 33, 182, 0.22);
+  --zone-rose: #9f1239;
+  --zone-rose-bg: rgba(159, 18, 57, 0.08);
+  --zone-rose-border: rgba(159, 18, 57, 0.22);
+  --zone-teal: #0f6460;
+  --zone-teal-bg: rgba(15, 100, 96, 0.08);
+  --zone-teal-border: rgba(15, 100, 96, 0.22);
+}
+
+.dark {
+  --background: #0e1724;
+  --foreground: #e2e8f3;
+  --card: #172132;
+  --card-foreground: #e2e8f3;
+  --primary: #4d89d4;
+  --primary-foreground: #ffffff;
+  --secondary: #1e2d42;
+  --secondary-foreground: #93b8e8;
+  --muted: #1a2940;
+  --muted-foreground: #8a9ab8;
+  --accent: #40956b;
+  --accent-foreground: #ffffff;
+  --border: #253549;
+  --ring: #4d89d4;
+  --occupied: #1d3557;
+  --free: #1a3a2a;
+  --radius: 8px;
+
+  /* Zone colors — dark mode */
+  --zone-blue: #93c5fd;
+  --zone-blue-bg: rgba(147, 197, 253, 0.1);
+  --zone-blue-border: rgba(147, 197, 253, 0.25);
+  --zone-emerald: #6ee7b7;
+  --zone-emerald-bg: rgba(110, 231, 183, 0.1);
+  --zone-emerald-border: rgba(110, 231, 183, 0.25);
+  --zone-amber: #fcd34d;
+  --zone-amber-bg: rgba(252, 211, 77, 0.1);
+  --zone-amber-border: rgba(252, 211, 77, 0.25);
+  --zone-violet: #c4b5fd;
+  --zone-violet-bg: rgba(196, 181, 253, 0.1);
+  --zone-violet-border: rgba(196, 181, 253, 0.25);
+  --zone-rose: #fda4af;
+  --zone-rose-bg: rgba(253, 164, 175, 0.1);
+  --zone-rose-border: rgba(253, 164, 175, 0.25);
+  --zone-teal: #5eead4;
+  --zone-teal-bg: rgba(94, 234, 212, 0.1);
+  --zone-teal-border: rgba(94, 234, 212, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Hide scrollbar by default, show on hover */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+/* Toast animation */
+@keyframes slideInRight {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.toast-enter {
+  animation: slideInRight 0.3s ease forwards;
+}
+.toast-exit {
+  animation: fadeOut 0.3s ease forwards;
+}
